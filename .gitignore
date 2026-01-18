@@ -1,0 +1,14 @@
+# Java
+target/
+
+# Node
+node_modules/
+
+# Secrets
+.env
+application.properties
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
