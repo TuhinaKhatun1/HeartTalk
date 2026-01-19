@@ -30,7 +30,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             FilterChain filterChain)
             throws ServletException, IOException {
 
-        // 🔥 Allow preflight requests to pass
+      
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             filterChain.doFilter(request, response);
             return;
@@ -38,7 +38,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         final String authHeader = request.getHeader("Authorization");
 
-        // 🔥 No token → continue filter chain (Spring will decide)
+       
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
@@ -46,18 +46,18 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         final String token = authHeader.substring(7);
 
-        // 🔥 Validate token
+      
         if (!jwtUtil.validateToken(token)) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        // 🔥 Set authentication in security context
+       
         UsernamePasswordAuthenticationToken authentication =
     new UsernamePasswordAuthenticationToken(
         jwtUtil.getEmailFromToken(token),
         null,
-        List.of() // ✅ NEVER null
+        List.of() 
     );
 
         authentication.setDetails(
