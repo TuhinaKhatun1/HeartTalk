@@ -19,7 +19,7 @@ public class JwtUtil {
 
     private final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
 
-    // ✅ Generate JWT
+  
     public String generateToken(String email) {
         return Jwts.builder()
                 .setSubject(email)
@@ -29,7 +29,7 @@ public class JwtUtil {
                 .compact();
     }
 
-    // ✅ Validate JWT
+
     public boolean validateToken(String token) {
         try {
             Jwts.parserBuilder()
@@ -43,7 +43,7 @@ public class JwtUtil {
         }
     }
 
-    // ✅ Extract email
+ 
     public String getEmailFromToken(String token) {
         Claims claims = Jwts.parserBuilder()
                 .setSigningKey(key)
